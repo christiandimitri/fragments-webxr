@@ -198,8 +198,10 @@ export function useXRLocomotion(
     }
 
     // Apply dead zone
-    const horizontal = Math.abs(horizontalAxis) > deadZone ? horizontalAxis : 0
-    const vertical = Math.abs(verticalAxis) > deadZone ? verticalAxis : 0
+    // OPTION 1: Only allow forward movement (disable backward/left/right to prevent geometry crossing)
+    // To switch to Option 2 (collision detection for all directions), see COLLISION_DETECTION_OPTIONS.md
+    const horizontal = 0  // Disable left/right strafe movement
+    const vertical = verticalAxis < 0 ? (Math.abs(verticalAxis) > deadZone ? verticalAxis : 0) : 0  // Only allow forward (negative vertical)
 
     // Check if there's any input
     if (Math.abs(horizontal) < deadZone && Math.abs(vertical) < deadZone) {
