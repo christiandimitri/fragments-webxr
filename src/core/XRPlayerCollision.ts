@@ -3,7 +3,7 @@ import * as THREE from 'three'
 export interface XRPlayerCollisionOptions {
   /**
    * Minimum distance from player to geometry before collision is detected
-   * Default: 0.3 (30cm)
+   * Default: 0.2 (20cm)
    */
   collisionRadius?: number
   
@@ -80,7 +80,7 @@ export class XRPlayerCollision {
     this.raycaster = new THREE.Raycaster()
     
     this.options = {
-      collisionRadius: options.collisionRadius ?? 0.3,
+      collisionRadius: options.collisionRadius ?? 0.2,
       raycastDirections: options.raycastDirections ?? 8,
       maxRaycastDistance: options.maxRaycastDistance ?? 2.0,
       excludeObjects: options.excludeObjects,
